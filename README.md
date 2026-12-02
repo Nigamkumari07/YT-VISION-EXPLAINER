@@ -1,5 +1,6 @@
 # YT Vision Explainer
 [![Live Demo](https://img.shields.io/badge/Watch-Live%20Demo-red?style=for-the-badge&logo=google-drive)](https://drive.google.com/file/d/1XgY463wKF9S5T3VM18VIStb9SXp4tA_B/view)
+[🚀 Live Demo](https://yt-vision-explainer.netlify.app/)
 A Manifest V3 Chrome Extension that lets you capture any region of a YouTube video (code snippets, terminal output, architecture diagrams, equations, or UI frames) and ask questions about it using Google Gemini Vision inside an isolated floating chat overlay.
 
 Built with a Shadow DOM UI so YouTube's native styles never interfere with the extension panel, and vice versa.
