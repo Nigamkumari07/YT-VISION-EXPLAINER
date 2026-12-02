@@ -100,4 +100,4 @@ The UI (`content/chat_ui.js`) communicates with `background/service_worker.js` u
 
 ## Demo
 
-- [Watch the YouTube demonstration](https://youtu.be/FXooe5Jw5J4)
+- https://drive.google.com/file/d/1XgY463wKF9S5T3VM18VIStb9SXp4tA_B/view?usp=sharing
