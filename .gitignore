@@ -1,0 +1,26 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files (VS Code, Cursor, etc.)
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Chrome Extension packaging files & private keys (Never upload these to GitHub)
+*.pem
+*.crx
+*.zip
+*.key
+
+# Environment variables & local secrets
+.env
+.env.*
+*.secret
+secrets.*
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,19 @@
+{
+  "name": "yt_vision_extension",
+  "version": "1.0.0",
+  "description": "",
+  "main": "tailwind.config.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "dev": "tailwindcss -i ./tailwind/input.css -o ./tailwind/output.css --watch",
+    "build": "tailwindcss -i ./tailwind/input.css -o ./tailwind/output.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
