@@ -29,6 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("toggleVisibility")
     };
 
+    const DEFAULT_MODEL =
+        (typeof YTV_CONFIG !== "undefined" && YTV_CONFIG?.API?.DEFAULT_MODEL) ||
+        "gemini-3.5-flash-lite";
+
+    const AVAILABLE_MODELS =
+        (typeof YTV_CONFIG !== "undefined" && YTV_CONFIG?.API?.AVAILABLE_MODELS) ||
+        ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+
     let isSaving = false;
 
     // -----------------------------------
@@ -98,9 +106,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     apiKey;
             }
 
-            if (model) {
-                UI.modelSelect.value = model;
-            }
+            const resolvedModel = AVAILABLE_MODELS.includes(model)
+                ? model
+                : DEFAULT_MODEL;
+
+            UI.modelSelect.value = resolvedModel;
 
         } catch (err) {
 
@@ -131,12 +141,11 @@ document.addEventListener("DOMContentLoaded", () => {
             setLoadingState(true);
 
             const apiKey =
-                getRealApiKey();
+                validateApiKey(getRealApiKey());
 
-            const selectedModel =
-                UI.modelSelect.value;
-
-            validateApiKey(apiKey);
+            const selectedModel = AVAILABLE_MODELS.includes(UI.modelSelect.value)
+                ? UI.modelSelect.value
+                : DEFAULT_MODEL;
 
             const results = await Promise.all([
                 YTV_Storage.saveApiKey(apiKey),
@@ -167,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error(
                 "[Options] Save failed:",
-                err
+                err?.message || "Save failed."
             );
 
             showStatus(
@@ -187,7 +196,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // API KEY VALIDATION
     // -----------------------------------
 
-    function validateApiKey(key) {
+    function validateApiKey(rawKey) {
+
+        const key =
+            typeof rawKey === "string"
+                ? rawKey.trim()
+                : "";
 
         if (!key) {
             throw new Error(
@@ -195,17 +209,25 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-        if (key.length < 20) {
+        if (key.includes("•")) {
+            throw new Error(
+                "Please enter your full unmasked Gemini API key."
+            );
+        }
+
+        if (/\s/.test(key)) {
+            throw new Error(
+                "API key must not contain spaces or line breaks."
+            );
+        }
+
+        if (key.length < 20 || !/^[\x21-\x7E]+$/.test(key)) {
             throw new Error(
                 "Invalid API key format."
             );
         }
 
-        if (!key.startsWith("AIza") || key.includes("•")) {
-            throw new Error(
-                "This does not appear to be a valid Gemini API key."
-            );
-        }
+        return key;
     }
 
     // -----------------------------------
@@ -274,10 +296,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getRealApiKey() {
 
-        return (
-            UI.apiKeyInput.dataset.realValue ||
-            UI.apiKeyInput.value.trim()
-        );
+        const saved = UI.apiKeyInput.dataset.realValue;
+        if (typeof saved === "string" && saved.trim()) {
+            return saved.trim();
+        }
+
+        return UI.apiKeyInput.value.trim();
     }
 
     // -----------------------------------

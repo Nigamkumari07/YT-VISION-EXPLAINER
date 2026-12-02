@@ -245,6 +245,26 @@ const BackgroundController = (() => {
 
         log("Installed:", details.reason);
 
+        const defaultModel =
+            YTV_CONFIG?.API?.DEFAULT_MODEL || "gemini-3.5-flash-lite";
+        const allowedModels =
+            YTV_CONFIG?.API?.AVAILABLE_MODELS || [defaultModel];
+
+        try {
+            const stored = await chrome.storage.local.get(
+                YTV_CONFIG.STORAGE.MODEL_PREF
+            );
+            const currentModel = stored[YTV_CONFIG.STORAGE.MODEL_PREF];
+            if (currentModel && !allowedModels.includes(currentModel)) {
+                await chrome.storage.local.set({
+                    [YTV_CONFIG.STORAGE.MODEL_PREF]: defaultModel
+                });
+                log("Migrated deprecated model preference to", defaultModel);
+            }
+        } catch (err) {
+            error("Failed to verify stored model preference:", err);
+        }
+
         if (details.reason === "install") {
 
             // Open onboarding/settings page

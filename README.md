@@ -11,7 +11,7 @@ Built with a Shadow DOM UI so YouTube's native styles never interfere with the e
 - **Drag-to-Capture Region Overlay:** Activate Capture Mode from the Chrome toolbar and drag across any area of the YouTube viewport to crop and inspect it.
 - **Shadow DOM UI Isolation:** Floating, draggable chat panel rendered inside an open Shadow DOM (`#ytv-chat-shadow-host`) with scoped CSS tokens.
 - **YouTube Shortcut Isolation:** Stops keyboard events (`keydown`, `keyup`, `keypress`) inside the chat panel from triggering YouTube player shortcuts (such as `f`, `k`, or `space`).
-- **Gemini Vision Integration:** Sends captured JPEG regions and prompts to Google Gemini (`gemini-2.5-flash` or `gemini-2.5-pro`) via the background service worker.
+- **Gemini Vision Integration:** Sends captured video regions and prompts to Google Gemini (`gemini-3.5-flash-lite` by default, or `gemini-3.8-flash`) via the Gemini Interactions REST API in the background service worker.
 - **Model Selection & Local Key Storage:** Configure your Gemini API key and preferred model through the built-in Options page, persisted in `chrome.storage.local`.
 - **SPA Navigation Awareness:** Automatically deactivates transient capture overlays on YouTube client-side (`yt-navigate-finish`) route changes.
 
@@ -22,7 +22,7 @@ Built with a Shadow DOM UI so YouTube's native styles never interfere with the e
 - **Platform:** Chrome Extensions Manifest V3 (`service_worker`, `content_scripts`, `options_page`, `web_accessible_resources`)
 - **Language:** Vanilla JavaScript (ES2022+)
 - **Styling:** Custom CSS with CSS Custom Properties (Shadow DOM chat UI & Options styling) + Tailwind CSS (`^3.4.17`) for the Options page
-- **AI Provider:** Google Gemini REST API (`v1beta/models/{model}:generateContent`)
+- **AI Provider:** Google Gemini Interactions REST API (`v1beta/interactions`)
 - **Browser APIs:** `chrome.tabs`, `chrome.scripting`, `chrome.storage.local`, `chrome.runtime`, `OffscreenCanvas` / HTML5 Canvas
 
 ---
@@ -65,8 +65,8 @@ Your API key is stored locally in `chrome.storage.local` and is sent directly fr
 
 1. Generate an API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. Open the extension's **Options** page (it opens automatically on first install, or right-click the extension icon -> **Options**).
-3. Paste your Gemini API key (`AIza...`) into the **Gemini API Key** field.
-4. Choose your preferred **Gemini Model** (`Gemini 2.5 Flash` or `Gemini 2.5 Pro`).
+3. Paste your Gemini API key (`AIza...` or `AQ....`) into the **Gemini API Key** field.
+4. Choose your preferred **Gemini Model** (`Gemini 3.5 Flash-Lite` or `Gemini 3.8 Flash`).
 5. Click **Save Settings**.
 
 ---
